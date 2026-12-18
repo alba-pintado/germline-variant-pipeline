@@ -34,6 +34,7 @@ It takes raw FASTQ files to an annotated, interpretation-ready variant table, wi
 ├── scripts/
 │   ├── download_test_data.sh
 │   ├── summarize_variants.py
+│   ├── make_thumbnails.py   # output previews used in the flowchart
 │   └── draw_flowchart.py    # draws docs/pipeline_flowchart.png
 └── docs/example_output/     # example output on the test data
 ```
