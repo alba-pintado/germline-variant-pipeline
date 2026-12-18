@@ -110,6 +110,36 @@ On the test data (2 samples, chromosome 21) the pipeline runs in a few minutes o
 - [ ] Per-gene and per-exon coverage (mosdepth) for diagnostic panels.
 - [ ] Containers (Docker/Singularity) and continuous integration with GitHub Actions.
 
+## References
+
+**Workflow and quality control**
+
+1. Mölder F, Jablonski KP, Letcher B, *et al.* Sustainable data analysis with Snakemake. *F1000Research* 2021;10:33. [doi:10.12688/f1000research.29032.3](https://doi.org/10.12688/f1000research.29032.3)
+2. Andrews S. FastQC: a quality control tool for high throughput sequence data. Babraham Bioinformatics, 2010. [bioinformatics.babraham.ac.uk/projects/fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+3. Ewels P, Magnusson M, Lundin S, Käller M. MultiQC: summarize analysis results for multiple tools and samples in a single report. *Bioinformatics* 2016;32(19):3047–3048. [doi:10.1093/bioinformatics/btw354](https://doi.org/10.1093/bioinformatics/btw354)
+
+**Alignment and file handling**
+
+4. Li H, Durbin R. Fast and accurate short read alignment with Burrows–Wheeler transform. *Bioinformatics* 2009;25(14):1754–1760. [doi:10.1093/bioinformatics/btp324](https://doi.org/10.1093/bioinformatics/btp324)
+5. Li H. Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM. *arXiv* 2013;1303.3997. [arxiv.org/abs/1303.3997](https://arxiv.org/abs/1303.3997)
+6. Danecek P, Bonfield JK, Liddle J, *et al.* Twelve years of SAMtools and BCFtools. *GigaScience* 2021;10(2):giab008. [doi:10.1093/gigascience/giab008](https://doi.org/10.1093/gigascience/giab008)
+
+**Variant calling (GATK)**
+
+7. McKenna A, Hanna M, Banks E, *et al.* The Genome Analysis Toolkit: a MapReduce framework for analyzing next-generation DNA sequencing data. *Genome Research* 2010;20(9):1297–1303. [doi:10.1101/gr.107524.110](https://doi.org/10.1101/gr.107524.110)
+8. DePristo MA, Banks E, Poplin R, *et al.* A framework for variation discovery and genotyping using next-generation DNA sequencing data. *Nature Genetics* 2011;43(5):491–498. [doi:10.1038/ng.806](https://doi.org/10.1038/ng.806)
+9. Van der Auwera GA, Carneiro MO, Hartl C, *et al.* From FastQ data to high-confidence variant calls: the Genome Analysis Toolkit best practices pipeline. *Current Protocols in Bioinformatics* 2013;43:11.10.1–11.10.33. [doi:10.1002/0471250953.bi1110s43](https://doi.org/10.1002/0471250953.bi1110s43)
+10. Poplin R, Ruano-Rubio V, DePristo MA, *et al.* Scaling accurate genetic variant discovery to tens of thousands of samples. *bioRxiv* 2018. [doi:10.1101/201178](https://doi.org/10.1101/201178)
+11. Tan A, Abecasis GR, Kang HM. Unified representation of genetic variants. *Bioinformatics* 2015;31(13):2202–2204. [doi:10.1093/bioinformatics/btv112](https://doi.org/10.1093/bioinformatics/btv112)
+
+**Annotation and reference resources**
+
+12. McLaren W, Gil L, Hunt SE, *et al.* The Ensembl Variant Effect Predictor. *Genome Biology* 2016;17:122. [doi:10.1186/s13059-016-0974-4](https://doi.org/10.1186/s13059-016-0974-4)
+13. Frankish A, Diekhans M, Jungreis I, *et al.* GENCODE 2021. *Nucleic Acids Research* 2021;49(D1):D916–D923. [doi:10.1093/nar/gkaa1087](https://doi.org/10.1093/nar/gkaa1087)
+14. Karczewski KJ, Francioli LC, Tiao G, *et al.* The mutational constraint spectrum quantified from variation in 141,456 humans. *Nature* 2020;581:434–443. [doi:10.1038/s41586-020-2308-7](https://doi.org/10.1038/s41586-020-2308-7)
+15. Sherry ST, Ward MH, Kholodov M, *et al.* dbSNP: the NCBI database of genetic variation. *Nucleic Acids Research* 2001;29(1):308–311. [doi:10.1093/nar/29.1.308](https://doi.org/10.1093/nar/29.1.308)
+16. Mills RE, Pittard WS, Mullaney JM, *et al.* Natural genetic variation caused by small insertions and deletions in the human genome. *Genome Research* 2011;21(6):830–839. [doi:10.1101/gr.115907.110](https://doi.org/10.1101/gr.115907.110)
+
 ## Author
 
 **Alba Pintado Rodrigo** · Bioinformatics and biostatistics
