@@ -1,0 +1,7 @@
+resources/
+results/
+logs/
+.snakemake/
+__pycache__/
+*.pyc
+.DS_Store

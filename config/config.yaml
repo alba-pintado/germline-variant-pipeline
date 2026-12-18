@@ -1,0 +1,54 @@
+# ------------------------------------------------------------------
+# Configuración del pipeline de variantes germinales
+# Por defecto apunta a los datos de prueba de chr21 (scripts/download_test_data.sh)
+# ------------------------------------------------------------------
+
+samples: config/samples.tsv
+
+reference:
+  fasta: resources/genome/genome.fasta
+
+# Sitios conocidos para la recalibración de calidad de bases (BQSR)
+known_sites:
+  dbsnp: resources/known_sites/dbsnp_138.hg38.vcf.gz
+  mills: resources/known_sites/mills_and_1000G.indels.hg38.vcf.gz
+
+# Frecuencias poblacionales para la anotación
+gnomad: resources/known_sites/gnomAD.r2.1.1.vcf.gz
+
+# Anotación funcional con Ensembl VEP
+vep:
+  # "offline": usa una caché de Ensembl (recomendado con datos reales)
+  # "gtf":     usa un GTF de GENCODE + FASTA (no requiere caché, útil para pruebas)
+  mode: gtf
+  cache_dir: resources/vep_cache
+  cache_version: 113
+  species: homo_sapiens
+  assembly: GRCh38
+  gtf: resources/genome/chr21_gencode.gtf
+
+# Región a analizar (BED o intervalo tipo chr21:1-1000000). Vacío = todo el genoma
+intervals: ""
+
+# Filtrado duro según las recomendaciones de GATK Best Practices
+hard_filters:
+  snp: >-
+    --filter-name QD2 --filter-expression "QD < 2.0"
+    --filter-name FS60 --filter-expression "FS > 60.0"
+    --filter-name MQ40 --filter-expression "MQ < 40.0"
+    --filter-name SOR3 --filter-expression "SOR > 3.0"
+    --filter-name MQRankSum-12.5 --filter-expression "MQRankSum < -12.5"
+    --filter-name ReadPosRankSum-8 --filter-expression "ReadPosRankSum < -8.0"
+  indel: >-
+    --filter-name QD2 --filter-expression "QD < 2.0"
+    --filter-name FS200 --filter-expression "FS > 200.0"
+    --filter-name SOR10 --filter-expression "SOR > 10.0"
+    --filter-name ReadPosRankSum-20 --filter-expression "ReadPosRankSum < -20.0"
+
+# Umbrales mínimos aplicados a cada genotipo
+min_depth: 10
+min_gq: 20
+
+threads:
+  bwa: 4
+  default: 2
