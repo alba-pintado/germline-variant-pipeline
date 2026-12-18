@@ -1,5 +1,5 @@
 rule haplotype_caller:
-    """Llamada de variantes por muestra en modo GVCF (permite genotipado conjunto)."""
+    """Per-sample variant calling in GVCF mode (enables joint genotyping)."""
     input:
         bam="results/bam/{sample}.recal.bam",
         bai="results/bam/{sample}.recal.bai",
@@ -26,7 +26,7 @@ rule combine_gvcfs:
 
 
 rule genotype_gvcfs:
-    """Genotipado conjunto de la cohorte."""
+    """Joint genotyping of the cohort."""
     input:
         gvcf="results/gvcf/cohort.g.vcf.gz",
         ref=REF,
@@ -40,7 +40,7 @@ rule genotype_gvcfs:
 
 
 rule select_variants:
-    """Separa SNPs e indels: cada tipo tiene sus propios umbrales de filtrado."""
+    """Split SNPs and indels: each type has its own filter thresholds."""
     input: vcf="results/vcf/cohort.raw.vcf.gz", ref=REF
     output: temp("results/vcf/cohort.{vartype}.raw.vcf.gz")
     conda: "../../envs/gatk.yaml"
@@ -51,7 +51,7 @@ rule select_variants:
 
 
 rule hard_filter:
-    """Filtrado duro (GATK Best Practices) a nivel de sitio y de genotipo."""
+    """Hard filtering (GATK Best Practices) at site and genotype level."""
     input: vcf="results/vcf/cohort.{vartype}.raw.vcf.gz", ref=REF
     output: temp("results/vcf/cohort.{vartype}.filtered.vcf.gz")
     params:
@@ -77,7 +77,7 @@ rule merge_filtered:
 
 
 rule normalize:
-    """Divide multialélicos y alinea indels a la izquierda (representación canónica)."""
+    """Split multiallelics and left-align indels (canonical representation)."""
     input: vcf="results/vcf/cohort.filtered.vcf.gz", ref=REF
     output:
         vcf="results/vcf/cohort.filtered.norm.vcf.gz",
@@ -92,7 +92,7 @@ rule normalize:
 
 
 rule pass_only:
-    """Conserva solo las variantes que superan todos los filtros de sitio."""
+    """Keep only variants passing all site filters."""
     input: "results/vcf/cohort.filtered.norm.vcf.gz"
     output:
         vcf="results/vcf/cohort.pass.vcf.gz",

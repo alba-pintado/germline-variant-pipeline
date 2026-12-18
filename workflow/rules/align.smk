@@ -1,5 +1,5 @@
 rule bwa_mem:
-    """Alineamiento al genoma de referencia y ordenación por coordenada."""
+    """Align to the reference genome and sort by coordinate."""
     input:
         r1=lambda wc: fastq(wc, "fq1"),
         r2=lambda wc: fastq(wc, "fq2"),
@@ -17,7 +17,7 @@ rule bwa_mem:
 
 
 rule mark_duplicates:
-    """Marca duplicados de PCR/ópticos para que no inflen el soporte de variantes."""
+    """Mark PCR/optical duplicates so they do not inflate variant support."""
     input: "results/bam/{sample}.sorted.bam"
     output:
         bam=temp("results/bam/{sample}.dedup.bam"),
@@ -30,7 +30,7 @@ rule mark_duplicates:
 
 
 rule base_recalibrator:
-    """Modela los errores sistemáticos de calidad de base usando sitios conocidos."""
+    """Model systematic base quality errors using known sites."""
     input:
         bam="results/bam/{sample}.dedup.bam",
         ref=REF, fai=REF + ".fai", dict=REF_DICT,

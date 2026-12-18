@@ -1,8 +1,8 @@
 """
-Convierte el VCF anotado por VEP en una tabla legible (una fila por variante
-y muestra) y genera un resumen en Markdown con una figura.
+Turns the VEP-annotated VCF into a readable table (one row per variant and
+sample) and writes a Markdown summary with a figure.
 
-Se puede ejecutar desde Snakemake (objeto `snakemake`) o por línea de comandos:
+Runs from Snakemake (`snakemake` object) or from the command line:
     python scripts/summarize_variants.py in.vep.vcf.gz out.tsv out.md out.png
 """
 import gzip
@@ -15,21 +15,21 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-# Estilo: Arial Nova si está instalada (si no, Arial o una equivalente), letra grande y títulos en negrita
+# Style: Apple's SF Pro if installed, otherwise Inter (a close open-source match); large text, bold titles
 plt.rcParams.update({
     "font.family": "sans-serif",
-    "font.sans-serif": ["Arial Nova", "Arial", "Liberation Sans", "DejaVu Sans"],
-    "font.size": 13,
-    "axes.titlesize": 16,
+    "font.sans-serif": ["SF Pro Display", "Inter", "Helvetica Neue", "Arial", "DejaVu Sans"],
+    "font.size": 14,
+    "axes.titlesize": 18,
     "axes.titleweight": "bold",
-    "axes.labelsize": 14,
+    "axes.labelsize": 15,
     "axes.labelweight": "bold",
-    "xtick.labelsize": 12,
-    "ytick.labelsize": 12,
-    "legend.fontsize": 12,
+    "xtick.labelsize": 13,
+    "ytick.labelsize": 13,
+    "legend.fontsize": 13,
 })
 
-# Paleta: rosa, fucsia y granate
+# Palette: pink, fuchsia and garnet
 PINK, FUCHSIA, GARNET = "#F4A6C1", "#D6187A", "#7B1E3A"
 
 IMPACT_ORDER = ["HIGH", "MODERATE", "LOW", "MODIFIER"]
@@ -57,7 +57,7 @@ def parse_vcf(path):
                 g = dict(zip(fmt_keys, sval.split(":")))
                 gt = g.get("GT", "./.")
                 if gt.replace("|", "/") in ("./.", "0/0", "."):
-                    continue  # la muestra no porta la variante
+                    continue  # sample does not carry the variant
                 rows.append({
                     "sample": sample, "chrom": chrom, "pos": int(pos), "id": vid,
                     "ref": ref, "alt": alt, "qual": float(qual) if qual != "." else None,
@@ -74,7 +74,7 @@ def parse_vcf(path):
 
 
 def pick_consequence(raw, fields):
-    """Elige el transcrito canónico; si no lo hay, el de mayor impacto."""
+    """Pick the canonical transcript; otherwise the most severe consequence."""
     if not raw or not fields:
         return {}
     entries = [dict(zip(fields, c.split("|"))) for c in raw.split(",")]
@@ -105,15 +105,15 @@ def titv(df):
 
 
 def make_figure(df, out_png):
-    fig, axes = plt.subplots(1, 3, figsize=(17, 5.2), layout="constrained", gridspec_kw={"width_ratios": [1, 1.3, 1]})
+    fig, axes = plt.subplots(1, 3, figsize=(18, 5.6), layout="constrained", gridspec_kw={"width_ratios": [1, 1.3, 1]})
     df.groupby(["type", "genotype"]).size().unstack(fill_value=0).plot.bar(ax=axes[0], rot=0, color=[FUCHSIA, GARNET])
-    axes[0].set(title="Tipo de variante y genotipo", xlabel="", ylabel="Nº de variantes")
+    axes[0].set(title="Variant type and genotype", xlabel="", ylabel="Number of variants")
     axes[0].legend(title="")
     cons = Counter(c for s in df["consequence"] for c in s.split("&") if c)
     pd.Series(cons).sort_values().tail(8).plot.barh(ax=axes[1], color=FUCHSIA)
-    axes[1].set(title="Consecuencias más frecuentes (VEP)", xlabel="Nº de variantes")
+    axes[1].set(title="Top consequences (VEP)", xlabel="Number of variants")
     axes[2].hist(df["depth"].dropna(), bins=30, color=PINK, edgecolor=GARNET)
-    axes[2].set(title="Profundidad por variante", xlabel="DP (lecturas)", ylabel="Nº de variantes")
+    axes[2].set(title="Read depth per variant", xlabel="DP (reads)", ylabel="Number of variants")
     for ax in axes:
         ax.spines[["top", "right"]].set_visible(False)
 
@@ -126,27 +126,27 @@ def write_summary(df, out_md, png_name):
     relevant = rare[rare["impact"].isin(["HIGH", "MODERATE"])]
     impact = df["impact"].value_counts().reindex(IMPACT_ORDER, fill_value=0)
     lines = [
-        "# Resumen de variantes germinales", "",
-        f"- Muestras: {', '.join(sorted(df['sample'].unique()))}",
-        f"- Variantes que superan los filtros de sitio: **{len(df)}** "
+        "# Germline variant summary", "",
+        f"- Samples: {', '.join(sorted(df['sample'].unique()))}",
+        f"- Sample-level variant calls passing site filters: **{len(df)}** "
         f"({(df['type'] == 'SNV').sum()} SNVs, {(df['type'] == 'INDEL').sum()} indels)",
-        f"- Heterocigotas / homocigotas alternativas: {(df['genotype'] == 'HET').sum()} / {(df['genotype'] == 'HOM_ALT').sum()}",
-        f"- Ratio transiciones/transversiones (Ti/Tv): **{titv(df):.2f}**",
-        f"- Presentes en dbSNP: {known:.1f} %",
-        f"- Genotipos marcados por baja calidad (DP o GQ): {(df['genotype_filter'] != 'PASS').sum()}",
-        "", "## Impacto predicho (VEP)", "", "| Impacto | Nº |", "|---|---|",
+        f"- Heterozygous / homozygous alternate: {(df['genotype'] == 'HET').sum()} / {(df['genotype'] == 'HOM_ALT').sum()}",
+        f"- Transition/transversion ratio (Ti/Tv): **{titv(df):.2f}**",
+        f"- Present in dbSNP: {known:.1f} %",
+        f"- Genotypes flagged as low quality (DP or GQ): {(df['genotype_filter'] != 'PASS').sum()}",
+        "", "## Predicted impact (VEP)", "", "| Impact | Count |", "|---|---|",
         *[f"| {k} | {v} |" for k, v in impact.items()],
-        "", "## Variantes raras (gnomAD AF < 1 %) con impacto alto o moderado", "",
+        "", "## Rare variants (gnomAD AF < 1%) with high or moderate impact", "",
     ]
     if relevant.empty:
-        lines.append("Ninguna en esta región.")
+        lines.append("None in this region.")
     else:
-        lines += ["| Muestra | Gen | Variante | Consecuencia | HGVSp | gnomAD AF | Genotipo |", "|---|---|---|---|---|---|---|"]
+        lines += ["| Sample | Gene | Variant | Consequence | HGVSp | gnomAD AF | Genotype |", "|---|---|---|---|---|---|---|"]
         for _, r in relevant.iterrows():
-            af = "ausente" if pd.isna(r["gnomad_af"]) else f"{r['gnomad_af']:.2e}"
+            af = "absent" if pd.isna(r["gnomad_af"]) else f"{r['gnomad_af']:.2e}"
             lines.append(f"| {r['sample']} | {r['gene']} | {r['chrom']}:{r['pos']} {r['ref']}>{r['alt']} | "
                          f"{r['consequence']} | {r['hgvsp']} | {af} | {r['genotype']} |")
-    lines += ["", f"![Resumen]({png_name})", ""]
+    lines += ["", f"![Summary]({png_name})", ""]
     with open(out_md, "w") as fh:
         fh.write("\n".join(lines))
 

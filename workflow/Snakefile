@@ -1,10 +1,10 @@
 """
-Pipeline de detección y anotación de variantes germinales (SNVs e indels)
-a partir de secuenciación Illumina pareada, siguiendo GATK Best Practices.
+Germline variant (SNV and indel) calling and annotation from paired-end
+Illumina sequencing, following GATK Best Practices.
 
-FASTQ -> QC -> alineamiento (BWA-MEM) -> duplicados -> BQSR
-      -> HaplotypeCaller (GVCF) -> genotipado conjunto -> filtrado
-      -> normalización -> anotación (Ensembl VEP + gnomAD) -> informe
+FASTQ -> QC -> alignment (BWA-MEM) -> duplicates -> BQSR
+      -> HaplotypeCaller (GVCF) -> joint genotyping -> filtering
+      -> normalisation -> annotation (Ensembl VEP + gnomAD) -> report
 """
 
 configfile: "config/config.yaml"

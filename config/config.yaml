@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------
-# Configuración del pipeline de variantes germinales
-# Por defecto apunta a los datos de prueba de chr21 (scripts/download_test_data.sh)
+# Germline variant pipeline configuration
+# Defaults point to the chr21 test data (scripts/download_test_data.sh)
 # ------------------------------------------------------------------
 
 samples: config/samples.tsv
@@ -8,18 +8,18 @@ samples: config/samples.tsv
 reference:
   fasta: resources/genome/genome.fasta
 
-# Sitios conocidos para la recalibración de calidad de bases (BQSR)
+# Known sites for base quality score recalibration (BQSR)
 known_sites:
   dbsnp: resources/known_sites/dbsnp_138.hg38.vcf.gz
   mills: resources/known_sites/mills_and_1000G.indels.hg38.vcf.gz
 
-# Frecuencias poblacionales para la anotación
+# Population allele frequencies for annotation
 gnomad: resources/known_sites/gnomAD.r2.1.1.vcf.gz
 
-# Anotación funcional con Ensembl VEP
+# Functional annotation with Ensembl VEP
 vep:
-  # "offline": usa una caché de Ensembl (recomendado con datos reales)
-  # "gtf":     usa un GTF de GENCODE + FASTA (no requiere caché, útil para pruebas)
+  # "offline": uses an Ensembl cache (recommended for real data)
+  # "gtf":     uses a GENCODE GTF + FASTA (no cache needed, handy for testing)
   mode: gtf
   cache_dir: resources/vep_cache
   cache_version: 113
@@ -27,10 +27,10 @@ vep:
   assembly: GRCh38
   gtf: resources/genome/chr21_gencode.gtf
 
-# Región a analizar (BED o intervalo tipo chr21:1-1000000). Vacío = todo el genoma
+# Region to analyse (BED file or interval such as chr21:1-1000000). Empty = whole genome
 intervals: ""
 
-# Filtrado duro según las recomendaciones de GATK Best Practices
+# Hard filters following GATK Best Practices
 hard_filters:
   snp: >-
     --filter-name QD2 --filter-expression "QD < 2.0"
@@ -45,7 +45,7 @@ hard_filters:
     --filter-name SOR10 --filter-expression "SOR > 10.0"
     --filter-name ReadPosRankSum-20 --filter-expression "ReadPosRankSum < -20.0"
 
-# Umbrales mínimos aplicados a cada genotipo
+# Minimum thresholds applied to each genotype
 min_depth: 10
 min_gq: 20
 

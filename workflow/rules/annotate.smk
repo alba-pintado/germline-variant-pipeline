@@ -18,8 +18,8 @@ def vep_source_args(wc, input):
 
 
 rule vep:
-    """Anotación funcional: gen, transcrito, consecuencia, impacto, HGVS
-    y frecuencia alélica poblacional en gnomAD."""
+    """Functional annotation: gene, transcript, consequence, impact, HGVS
+    and gnomAD population allele frequency."""
     input:
         unpack(vep_source_inputs),
         vcf="results/vcf/cohort.pass.vcf.gz",
@@ -47,7 +47,7 @@ rule vep:
 
 
 rule report:
-    """Tabla de variantes legible y resumen en Markdown con figuras."""
+    """Readable variant table and Markdown summary with figures."""
     input: "results/annotated/cohort.vep.vcf.gz"
     output:
         tsv="results/report/variants.tsv",

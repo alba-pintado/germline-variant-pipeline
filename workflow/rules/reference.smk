@@ -22,7 +22,7 @@ rule sequence_dict:
 
 
 rule prepare_gtf:
-    """VEP en modo GTF necesita el GTF ordenado, comprimido con bgzip e indexado."""
+    """VEP GTF mode needs a sorted, bgzipped and indexed GTF."""
     input: config["vep"]["gtf"]
     output:
         gtf="resources/genome/annotation.sorted.gtf.gz",

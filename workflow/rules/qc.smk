@@ -1,5 +1,5 @@
 rule fastqc:
-    """Control de calidad de las lecturas crudas."""
+    """Quality control of raw reads."""
     input: lambda wc: fastq(wc, "fq1" if wc.read == "R1" else "fq2")
     output:
         html="results/qc/fastqc/{sample}_{read}_fastqc.html",
@@ -18,7 +18,7 @@ rule fastqc:
 
 
 rule bam_stats:
-    """Métricas de alineamiento: tasa de mapeo, pares correctos, cobertura."""
+    """Alignment metrics: mapping rate, properly paired reads, coverage."""
     input: "results/bam/{sample}.recal.bam"
     output:
         flagstat="results/qc/samtools/{sample}.flagstat.txt",
@@ -39,7 +39,7 @@ rule vcf_stats:
 
 
 rule multiqc:
-    """Informe de QC unificado de todas las etapas."""
+    """Unified QC report across all steps."""
     input:
         expand("results/qc/fastqc/{sample}_{read}_fastqc.zip", sample=SAMPLES, read=["R1", "R2"]),
         expand("results/qc/samtools/{sample}.{ext}", sample=SAMPLES, ext=["flagstat.txt", "stats.txt"]),
