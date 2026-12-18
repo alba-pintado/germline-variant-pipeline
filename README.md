@@ -4,30 +4,7 @@ A reproducible **Snakemake** pipeline that calls and annotates **germline varian
 
 It takes raw FASTQ files to an annotated, interpretation-ready variant table, with quality control at every step.
 
-```mermaid
-flowchart TD
-    A[/"<b>Paired-end FASTQ</b><br/>Illumina"/]:::io --> B["<b>1. Read QC</b><br/>FastQC"]:::qc
-    B --> C["<b>2. Alignment</b><br/>BWA-MEM + samtools sort"]:::step
-    C --> D["<b>3. Duplicate marking</b><br/>GATK MarkDuplicates"]:::step
-    D --> E["<b>4. Base recalibration (BQSR)</b><br/>BaseRecalibrator + ApplyBQSR"]:::step
-    R1[("dbSNP · Mills/1000G")]:::db -.-> E
-    E --> F["<b>5. Variant calling</b><br/>HaplotypeCaller -ERC GVCF"]:::step
-    F --> G["<b>6. Joint genotyping</b><br/>CombineGVCFs + GenotypeGVCFs"]:::step
-    G --> H["<b>7. Hard filtering</b><br/>SNPs and indels separately · DP/GQ"]:::step
-    H --> I["<b>8. Normalisation</b><br/>bcftools norm"]:::step
-    I --> J["<b>9. Annotation</b><br/>Ensembl VEP"]:::step
-    R2[("GENCODE · gnomAD")]:::db -.-> J
-    J --> K[/"<b>10. Report</b><br/>variants.tsv · summary.md · figures"/]:::io
-    E --> Q["<b>MultiQC</b><br/>unified QC report"]:::qc
-    B --> Q
-    I --> Q
-    J --> Q
-
-    classDef io fill:#7B1E3A,stroke:#7B1E3A,color:#ffffff
-    classDef step fill:#D6187A,stroke:#7B1E3A,color:#ffffff
-    classDef qc fill:#F4A6C1,stroke:#D6187A,color:#4a0f22
-    classDef db fill:#ffffff,stroke:#D6187A,color:#7B1E3A
-```
+<p align="center"><img src="docs/pipeline_flowchart.png" alt="Pipeline flowchart" width="560"></p>
 
 ## Steps
 
