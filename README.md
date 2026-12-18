@@ -75,7 +75,7 @@ Resultados principales:
 
 ## Resultado de ejemplo
 
-Con los datos de prueba (2 muestras, cromosoma 21) el pipeline se ejecuta en unos 5 minutos con 2 CPUs:
+Con los datos de prueba (2 muestras, cromosoma 21) el pipeline se ejecuta en pocos minutos con 2 CPUs:
 
 - 100 % de lecturas mapeadas y < 0,1 % de duplicados.
 - 106 sitios variantes que superan los filtros; tras pasar a una fila por muestra quedan 156 genotipos (152 SNVs y 4 indels).
