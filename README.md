@@ -4,7 +4,7 @@ A reproducible **Snakemake** pipeline that calls and annotates **germline varian
 
 It takes raw FASTQ files to an annotated, interpretation-ready variant table, with quality control at every step.
 
-<p align="center"><img src="docs/pipeline_flowchart.png" alt="Pipeline flowchart" width="560"></p>
+<p align="center"><img src="docs/pipeline_flowchart.png" alt="Pipeline flowchart" width="900"></p>
 
 ## Steps
 
@@ -33,7 +33,8 @@ It takes raw FASTQ files to an annotated, interpretation-ready variant table, wi
 │   └── rules/               # reference · qc · align · call · annotate
 ├── scripts/
 │   ├── download_test_data.sh
-│   └── summarize_variants.py
+│   ├── summarize_variants.py
+│   └── draw_flowchart.py    # draws docs/pipeline_flowchart.png
 └── docs/example_output/     # example output on the test data
 ```
 
