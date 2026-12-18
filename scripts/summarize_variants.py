@@ -15,6 +15,20 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
+# Estilo: Arial Nova si está instalada (si no, Arial o una equivalente), letra grande y títulos en negrita
+plt.rcParams.update({
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Arial Nova", "Arial", "Liberation Sans", "DejaVu Sans"],
+    "font.size": 13,
+    "axes.titlesize": 16,
+    "axes.titleweight": "bold",
+    "axes.labelsize": 14,
+    "axes.labelweight": "bold",
+    "xtick.labelsize": 12,
+    "ytick.labelsize": 12,
+    "legend.fontsize": 12,
+})
+
 # Paleta: rosa, fucsia y granate
 PINK, FUCHSIA, GARNET = "#F4A6C1", "#D6187A", "#7B1E3A"
 
@@ -91,7 +105,7 @@ def titv(df):
 
 
 def make_figure(df, out_png):
-    fig, axes = plt.subplots(1, 3, figsize=(14, 4), layout="constrained", gridspec_kw={"width_ratios": [1, 1.3, 1]})
+    fig, axes = plt.subplots(1, 3, figsize=(17, 5.2), layout="constrained", gridspec_kw={"width_ratios": [1, 1.3, 1]})
     df.groupby(["type", "genotype"]).size().unstack(fill_value=0).plot.bar(ax=axes[0], rot=0, color=[FUCHSIA, GARNET])
     axes[0].set(title="Tipo de variante y genotipo", xlabel="", ylabel="Nº de variantes")
     axes[0].legend(title="")

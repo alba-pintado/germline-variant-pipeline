@@ -4,12 +4,29 @@ Pipeline reproducible en **Snakemake** para detectar y anotar **variantes germin
 
 Va de los FASTQ crudos a una tabla de variantes anotada y lista para interpretar, con control de calidad en cada etapa.
 
-```
-FASTQ ─► FastQC ─► BWA-MEM ─► MarkDuplicates ─► BQSR ─► HaplotypeCaller (GVCF)
-                                                              │
-     Informe ◄─ VEP + gnomAD ◄─ normalización ◄─ filtrado ◄─ GenotypeGVCFs
-       │
-       └─► MultiQC (FastQC · samtools · Picard · bcftools · VEP)
+```mermaid
+flowchart TD
+    A[/"<b>FASTQ pareados</b><br/>Illumina"/]:::io --> B["<b>1. Control de calidad</b><br/>FastQC"]:::qc
+    B --> C["<b>2. Alineamiento</b><br/>BWA-MEM + samtools sort"]:::step
+    C --> D["<b>3. Marcado de duplicados</b><br/>GATK MarkDuplicates"]:::step
+    D --> E["<b>4. Recalibración (BQSR)</b><br/>BaseRecalibrator + ApplyBQSR"]:::step
+    R1[("dbSNP · Mills/1000G")]:::db -.-> E
+    E --> F["<b>5. Llamada de variantes</b><br/>HaplotypeCaller -ERC GVCF"]:::step
+    F --> G["<b>6. Genotipado conjunto</b><br/>CombineGVCFs + GenotypeGVCFs"]:::step
+    G --> H["<b>7. Filtrado duro</b><br/>SNPs e indels por separado · DP/GQ"]:::step
+    H --> I["<b>8. Normalización</b><br/>bcftools norm"]:::step
+    I --> J["<b>9. Anotación</b><br/>Ensembl VEP"]:::step
+    R2[("GENCODE · gnomAD")]:::db -.-> J
+    J --> K[/"<b>10. Informe</b><br/>variants.tsv · summary.md · figuras"/]:::io
+    E --> Q["<b>MultiQC</b><br/>informe de QC unificado"]:::qc
+    B --> Q
+    I --> Q
+    J --> Q
+
+    classDef io fill:#7B1E3A,stroke:#7B1E3A,color:#ffffff
+    classDef step fill:#D6187A,stroke:#7B1E3A,color:#ffffff
+    classDef qc fill:#F4A6C1,stroke:#D6187A,color:#4a0f22
+    classDef db fill:#ffffff,stroke:#D6187A,color:#7B1E3A
 ```
 
 ## Etapas
