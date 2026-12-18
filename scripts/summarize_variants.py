@@ -15,6 +15,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
+# Paleta: rosa, fucsia y granate
+PINK, FUCHSIA, GARNET = "#F4A6C1", "#D6187A", "#7B1E3A"
+
 IMPACT_ORDER = ["HIGH", "MODERATE", "LOW", "MODIFIER"]
 TRANSITIONS = {("A", "G"), ("G", "A"), ("C", "T"), ("T", "C")}
 
@@ -89,13 +92,13 @@ def titv(df):
 
 def make_figure(df, out_png):
     fig, axes = plt.subplots(1, 3, figsize=(14, 4), layout="constrained", gridspec_kw={"width_ratios": [1, 1.3, 1]})
-    df.groupby(["type", "genotype"]).size().unstack(fill_value=0).plot.bar(ax=axes[0], rot=0)
+    df.groupby(["type", "genotype"]).size().unstack(fill_value=0).plot.bar(ax=axes[0], rot=0, color=[FUCHSIA, GARNET])
     axes[0].set(title="Tipo de variante y genotipo", xlabel="", ylabel="Nº de variantes")
     axes[0].legend(title="")
     cons = Counter(c for s in df["consequence"] for c in s.split("&") if c)
-    pd.Series(cons).sort_values().tail(8).plot.barh(ax=axes[1], color="#2f6f8f")
+    pd.Series(cons).sort_values().tail(8).plot.barh(ax=axes[1], color=FUCHSIA)
     axes[1].set(title="Consecuencias más frecuentes (VEP)", xlabel="Nº de variantes")
-    axes[2].hist(df["depth"].dropna(), bins=30, color="#7a9e7e")
+    axes[2].hist(df["depth"].dropna(), bins=30, color=PINK, edgecolor=GARNET)
     axes[2].set(title="Profundidad por variante", xlabel="DP (lecturas)", ylabel="Nº de variantes")
     for ax in axes:
         ax.spines[["top", "right"]].set_visible(False)
